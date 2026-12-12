@@ -4,7 +4,7 @@ import { LEXIQUE } from './lexique.js';
 import { QUIZ } from './quiz.js';
 import { art, signIcon, schema, besoins } from './art.js';
 
-export const VERSION = '1.2.0';
+export const VERSION = '1.2.1';
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const srcIndex = Object.fromEntries(SOURCES.map((s, i) => [s.id, i + 1]));
@@ -22,9 +22,11 @@ function h(tag, attrs, ...kids) {
     else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
     else e.setAttribute(k, v === true ? '' : v);
   }
-  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(k));
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(typeof k === 'string' ? frTypo(k) : k));
   return e;
 }
+// Comme replaceChildren, mais ignore false / null / undefined (jamais de texte « false » ou « null »).
+const setKids = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter((k) => k != null && k !== false && k !== true));
 const svgIcon = (d, size = 24) => {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', size); s.setAttribute('height', size);
@@ -33,6 +35,20 @@ const svgIcon = (d, size = 24) => {
   return s;
 };
 const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[’']/g, ' ');
+// Typographie française : espaces insécables avant : ; ! ? », après «, et dans les nombres (1 000).
+const NB = '\u00a0', NNB = '\u202f';
+function frTypo(t) {
+  return t
+    .replace(/ ([:;!?»])/g, NB + '$1')
+    .replace(/« /g, '«' + NB)
+    .replace(/(\d) (\d{3})(?!\d)/g, '$1' + NNB + '$2');
+}
+new MutationObserver(() => frTypoTree(main)).observe(main, { childList: true, subtree: true });
+function frTypoTree(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  for (const n of nodes) { const p = n.parentElement; if (p && /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) continue; const t = frTypo(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; }
+}
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /* ---------- lexique : liens automatiques ---------- */
@@ -163,7 +179,7 @@ function renderBlock(b, seen) {
 /* ---------- vues ---------- */
 function disclaimer(home) { return h('aside', { class: 'rappel', role: 'note' }, h('strong', null, 'Important : '), home ? 'Application éducative : aucun conseil médical. Elle ne remplace pas l’avis d’un médecin ; ne prenez pas de fer sans avis médical.' : RAPPEL); }
 function footer() { return h('footer', { class: 'foot' }, h('p', null, 'Application éducative : aucun conseil médical. Consultez un professionnel de santé pour tout symptôme.'), h('p', { class: 'muted' }, `Version ${VERSION} · sources consultées le ${CONSULTE}`)); }
-function view(title, ...kids) { main.replaceChildren(...kids.flat().filter(Boolean)); document.title = title ? `${title} · Carence en fer` : 'Carence en fer : comprendre les signes'; }
+function view(title, ...kids) { main.replaceChildren(...kids.flat().filter(Boolean)); frTypoTree(main); document.title = title ? `${title} · Carence en fer` : 'Carence en fer : comprendre les signes'; }
 function pageHead(eyebrow, title, lead) { return h('header', { class: 'page-head' }, eyebrow && h('p', { class: 'eyebrow' }, eyebrow), h('h1', { id: 'h1', tabindex: '-1' }, title), lead && h('p', { class: 'lead' }, lead)); }
 const starIcon = () => svgIcon('<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.600l6.1-.8z"/>', 22);
 const checkIcon = () => svgIcon('<circle cx="12" cy="12" r="9"/><path d="m8 12.300 2.800 2.800 5.200-5.800"/>', 22);
@@ -218,6 +234,7 @@ function sectionView(id) {
   store.set('last', sec.id);
   const ids = [...collectIds(sec)].sort((a, b) => srcIndex[a] - srcIndex[b]);
   const body = h('div', { class: 'prose' }, ...sec.blocs.map((b) => renderBlock(b, seen)));
+  const lexBar = seen.size ? h('section', { class: 'lexbar', 'aria-labelledby': 'lb' }, h('h2', { id: 'lb' }, 'Mots du lexique de cette section'), h('ul', { class: 'lexchips' }, ...[...seen].map((id) => h('li', null, h('button', { type: 'button', class: 'gloss lexchip', 'data-term': id, 'aria-haspopup': 'dialog' }, lexById[id].terme))))) : null;
   const prev = SECTIONS[i - 1], next = SECTIONS[i + 1];
   const live = h('p', { class: 'vh', role: 'status', id: 'live' });
   const favBtn = h('button', { type: 'button', class: 'btn ghost small act', id: 'fav-btn', 'aria-pressed': String(isFav(sec.id)) });
@@ -236,7 +253,7 @@ function sectionView(id) {
     pageHead(`Section ${i + 1} sur ${SECTIONS.length} · ${sec.duree} de lecture`, sec.titre, sec.court),
     h('div', { class: 'actions' }, favBtn, readBtn), live,
     h('section', { class: 'retenir', 'aria-labelledby': 'rt' }, h('h2', { id: 'rt' }, 'L’essentiel'), h('ul', { class: 'list' }, ...sec.retenir.map((x) => h('li', null, x)))),
-    body, disclaimer(),
+    body, lexBar, disclaimer(),
     h('section', { class: 'fiche-src', 'aria-labelledby': 'fs' }, h('h2', { id: 'fs' }, 'Sources de cette section'),
       h('ul', { class: 'src-chips' }, ...ids.map((s) => h('li', null, h('a', { href: `#/sources/${s}` }, h('span', { class: 'n' }, `[${srcIndex[s]}]`), ' ', shortName(srcById[s]))))),
       h('p', null, h('a', { class: 'btn ghost', href: '#/sources' }, 'Voir le tableau complet des sources'))),
@@ -297,7 +314,7 @@ function buildIndex() {
     out.push({ type: 'Section', titre: s.titre, texte: s.court + ' ' + s.retenir.join(' '), href: `#/section/${s.id}`, sec: s.titre, top: true });
   }
   LEXIQUE.forEach((l) => out.push({ type: 'Lexique', titre: l.terme, texte: l.def, href: `#/lexique/${l.id}`, sec: 'Lexique', extra: l.variantes.join(' ') }));
-  SOURCES.forEach((s) => out.push({ type: 'Source', titre: s.titre, texte: `${s.org} ${s.annee}`, href: `#/sources/${s.id}`, sec: 'Sources' }));
+  SOURCES.forEach((s) => out.push({ type: 'Source', titre: s.titre, texte: `${s.org} ${s.annee} ${s.type}`, href: `#/sources/${s.id}`, sec: 'Sources' }));
   out.forEach((r) => { r.n = norm(`${r.titre} ${r.texte} ${r.extra || ''}`); r.nt = norm(r.titre); });
   return out;
 }
@@ -363,8 +380,8 @@ function quizView() {
   const start = () => { i = 0; score = 0; ask(); };
   const intro = () => {
     const b = best();
-    box.replaceChildren(h('p', { class: 'lead' }, `${QUIZ.length} questions, avec une explication après chaque réponse. Rien n’est envoyé : seul votre meilleur score reste sur cet appareil.`),
-      b != null && h('p', { class: 'best' }, `Meilleur score : ${b} sur ${QUIZ.length}`),
+    setKids(box, h('p', { class: 'lead' }, `${QUIZ.length} questions, avec une explication après chaque réponse. Rien n’est envoyé : seul votre meilleur score reste sur cet appareil.`),
+      b != null ? h('p', { class: 'best' }, `Meilleur score : ${b} sur ${QUIZ.length}`) : null,
       h('button', { type: 'button', class: 'btn big', onclick: start }, 'Commencer le quiz'));
   };
   function ask() {
@@ -384,13 +401,13 @@ function quizView() {
       fb.replaceChildren(h('p', { class: ok ? 'ok' : 'ko' }, h('strong', null, ok ? 'Bonne réponse. ' : 'Pas tout à fait. '), ok ? '' : `La bonne réponse : ${q.o[q.a]}. `), h('p', null, q.e, cites(q.s)));
       go.textContent = i + 1 < QUIZ.length ? 'Question suivante' : 'Voir mon résultat'; go.focus();
     } }, fs, fb, go);
-    box.replaceChildren(h('p', { class: 'qcount' }, `Question ${i + 1} sur ${QUIZ.length}`), h('progress', { max: QUIZ.length, value: i, 'aria-label': 'Avancement du quiz' }), form);
+    setKids(box, h('p', { class: 'qcount' }, `Question ${i + 1} sur ${QUIZ.length}`), h('progress', { max: QUIZ.length, value: i, 'aria-label': 'Avancement du quiz' }), form);
     fs.querySelector('input')?.focus({ preventScroll: true });
   }
   function finish() {
     const b = best(); const isBest = b == null || score > b; if (isBest) store.set('quizBest', score);
-    box.replaceChildren(h('h2', { class: 'score' }, `${score} sur ${QUIZ.length}`), h('p', { class: 'lead', role: 'status' }, score >= 8 ? 'Très bien, vous avez bien compris l’essentiel.' : score >= 5 ? 'Bien. Les sections peuvent vous aider à revoir quelques points.' : 'C’est un début. Les sections sont là pour ça, prenez votre temps.'),
-      isBest && h('p', { class: 'best' }, 'Nouveau meilleur score !'), h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn big', onclick: start }, 'Recommencer'), h('a', { class: 'btn ghost big', href: '#/' }, 'Revoir les sections')));
+    setKids(box, h('h2', { class: 'score' }, `${score} sur ${QUIZ.length}`), h('p', { class: 'lead', role: 'status' }, score >= 8 ? 'Très bien, vous avez bien compris l’essentiel.' : score >= 5 ? 'Bien. Les sections peuvent vous aider à revoir quelques points.' : 'C’est un début. Les sections sont là pour ça, prenez votre temps.'),
+      isBest ? h('p', { class: 'best' }, 'Nouveau meilleur score !') : null, h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn big', onclick: start }, 'Recommencer'), h('a', { class: 'btn ghost big', href: '#/' }, 'Revoir les sections')));
     box.querySelector('h2').setAttribute('tabindex', '-1'); box.querySelector('h2').focus();
   }
   intro();
@@ -415,7 +432,7 @@ function sourcesView(focus) {
   view('Sources', pageHead(null, 'Sources', `Toutes les sources utilisées pour cette application : ${SOURCES.length} références, lues en ligne le ${CONSULTE}. Dans les sections, les numéros entre crochets, comme [1], renvoient à ce tableau.`),
     h('aside', { class: 'note' }, h('p', null, '**Important :** ce sont des documents publics, presque tous en anglais. Les chiffres cités viennent des résumés ou des textes de ces sources. Ils ne remplacent pas l’avis d’un médecin.'.split('**').map((t, k) => k % 2 ? h('strong', null, t) : t))),
     figure0('sources'), h('div', { class: 'table-wrap' }, tbl),
-    h('p', { class: 'muted' }, 'Aucune revue Cochrane n’est utilisée. Certaines études portent sur de petits groupes (par exemple 40 femmes pour l’essai sur la prise un jour sur deux) : la page indique ces limites.'), footer());
+    h('p', { class: 'muted' }, 'Les sources viennent de l’OMS, du NIH (NHLBI, ODS), du CDC, de l’ACOG, de PubMed et de revues médicales. Certaines études portent sur de petits groupes (par exemple 40 femmes pour l’essai sur la prise un jour sur deux) : la page indique ces limites.'), footer());
   if (focus && $(`#src-${focus}`)) { const el = $(`#src-${focus}`); el.classList.add('hl'); el.scrollIntoView({ block: 'center' }); }
 }
 
@@ -459,7 +476,7 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('button.gloss'); if (!t) return;
   const l = lexById[t.dataset.term]; if (!l) return; opener = t;
   $('#gloss-t').textContent = l.terme; $('#gloss-d').textContent = l.def;
-  const s = $('#gloss-s'); s.replaceChildren('Sources :', cites(l.src));
+  const s = $('#gloss-s'); s.replaceChildren('Sources :', cites(l.src)); frTypoTree(dlg);
   $('#gloss-l').setAttribute('href', `#/lexique/${l.id}`);
   dlg.showModal();
 });

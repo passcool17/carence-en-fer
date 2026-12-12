@@ -1,5 +1,5 @@
 /* Carence en fer : service worker versionné. Changer VERSION à chaque publication (et dans js/app.js). */
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 const CACHE = `carence-en-fer-${VERSION}`;
 const CORE = ['./', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/content.js', 'js/sources.js', 'js/lexique.js', 'js/quiz.js', 'js/art.js',

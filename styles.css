@@ -81,16 +81,21 @@ main:focus { outline: none; }
 .retenir h2 { font-size: 1.1rem; margin-bottom: var(--s2); }
 .prose h3 { margin: var(--s5) 0 var(--s2); }
 .prose > p, .prose > div > p { max-width: 62ch; }
-/* Interligne assez haut pour des cibles de 44 px qui ne se chevauchent pas. */
-/* Les phrases qui contiennent des mots du lexique ont un interligne de 3 rem : chaque zone tactile de 44 px reste distincte de celle de la ligne voisine. */
-:is(.prose p, .prose li, .note p, .acc-body p, .kcard p, .duo-list li):has(button.gloss) { line-height: 3rem; }
 .prose p, .prose li, .note p, .acc-body p, .kcard p, .duo-list li { line-height: 1.65; }
 .list { margin: 0 0 var(--s3); padding-left: 1.25rem; } .list li { margin: 0 0 var(--s2); padding-left: .15rem; } .list li::marker { color: var(--brand); }
 .note { background: var(--tint); border-radius: var(--r); padding: var(--s3) var(--s4); margin: var(--s4) 0; } .note p { margin: 0; }
 .cites { font-size: .8rem; white-space: nowrap; } .cites-line { font-size: .85rem; color: var(--muted); margin: 0 0 var(--s3); }
 a.cite { position: relative; display: inline-block; box-sizing: border-box; min-inline-size: 44px; min-height: 44px; padding: 0 8px; margin: 0; line-height: 44px; color: var(--brand); font-weight: 700; text-decoration: none; text-align: center; vertical-align: middle; }
 a.cite:hover, a.cite:focus-visible { text-decoration: underline; }
-button.gloss { all: unset; position: relative; display: inline-block; box-sizing: border-box; cursor: pointer; color: inherit; font: inherit; text-decoration: underline dotted var(--brand) 2px; text-underline-offset: .22em; min-height: 44px; min-inline-size: 44px; padding: 0 8px; margin: 0 -8px; line-height: 44px; vertical-align: middle; white-space: nowrap; }
+button.gloss { all: unset; position: relative; display: inline; cursor: pointer; color: inherit; font: inherit; text-decoration: underline dotted var(--brand) 2px; text-underline-offset: .22em; }
+a.cite { white-space: nowrap; }
+.src-chips .n { white-space: nowrap; }
+.lexbar { margin: var(--s5) 0 var(--s4); }
+.lexbar h2 { font-size: 1.05rem; margin-bottom: var(--s2); }
+.lexchips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; }
+button.lexchip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); border-radius: 99px; background: var(--tint); color: var(--brand); font: 600 .95rem var(--sans); text-decoration: none; border: 1px solid var(--line); }
+button.lexchip:hover { text-decoration: underline; }
+@media (min-width: 700px), (orientation: landscape) { figure.schema { max-width: 34rem; margin-inline: auto; } }
 button.gloss:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-radius: .2rem; }
 .tag { display: inline-block; font: 700 .72rem/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; padding: .35rem .55rem; border-radius: 99px; background: var(--tint); color: var(--brand); margin-left: var(--s2); vertical-align: middle; }
 details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
