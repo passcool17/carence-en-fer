@@ -20,10 +20,10 @@ const go = async (h = '') => { await page.goto('about:blank'); await page.goto(B
 await go();
 ok(await page.locator('html').getAttribute('lang') === 'fr', 'lang=fr');
 ok(await page.locator('h1').count() === 1, 'un seul h1 (accueil)');
-ok(await page.locator('ol.cards .card').count() === 8, '8 cartes de sections');
+ok(await page.locator('ol.cards .card').count() === 9, '9 cartes de sections');
 ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'pas de défilement horizontal');
 ok((await page.locator('.rappel').innerText()).includes('ne remplace pas'), 'rappel « pas un avis médical » sur l’accueil');
-ok((await page.locator('#pg-count').innerText()).startsWith('0 section sur 8'), 'progression : 0 section sur 8 au départ');
+ok((await page.locator('#pg-count').innerText()).startsWith('0 section sur 9'), 'progression : 0 section sur 9 au départ');
 
 ok((await page.locator('.rappel').innerText()).includes('Application éducative : aucun conseil médical'), 'accueil : avertissement exact');
 ok((await page.locator('footer.foot').innerText()).includes('aucun conseil médical'), 'pied de page : avertissement');
@@ -60,7 +60,19 @@ const marq = (await page.$$eval('.acc summary', (a) => a.map((x) => x.textConten
 for (const need of ['Ferritine', 'Hémoglobine', 'VGM', 'Saturation de la transferrine']) ok(marq.includes(need), 'diagnostic : ' + need);
 await go('#/');
 const titres = await page.$$eval('ol.cards .card strong', (a) => a.map((x) => x.textContent));
-ok(titres.length === 8, '8 sections : ' + titres.join(' | '));
+ok(titres.length === 9, '9 sections : ' + titres.join(' | '));
+ok(titres[3] === 'Causes fréquentes' && titres[4] === 'Menstruations et carence en fer' && titres[5] === 'Diagnostic sanguin' && titres[8] === 'Résumé', 'section 5 = Menstruations, juste après Causes : ' + titres.join(' | '));
+
+// section 5 : menstruations
+await go('#/section/menstruations');
+const m5 = await page.locator('#main').innerText();
+for (const need of ['ménorragie', 'saignements menstruels abondants', '80 mL', '18 mg', '7 jours', 'pièce de 25 cents', 'Quand consulter', 'Application éducative : aucun conseil médical']) ok(m5.includes(need), 'section 5 contient : ' + need);
+ok(await page.locator('figure.schema svg[role=img] title').count() === 1, 'section 5 : diagramme des besoins en fer');
+ok(await page.locator('.fiche-src .src-chips li').count() >= 6, 'section 5 : sources liées');
+ok(await page.locator('button.gloss').count() >= 2, 'section 5 : termes du lexique liés');
+await go('#/section/signes');
+ok(await page.locator('.sign-grid li').count() === 7, 'les 7 signes toujours intacts');
+
 
 // 3. lexique lié depuis le texte
 await go('#/section/signes');
@@ -89,6 +101,7 @@ await page.fill('#sq', 'Ecole');
 await page.fill('#sq', 'cheilite perleche');
 await page.waitForTimeout(300);
 ok(await page.locator('.hit').count() >= 2, 'recherche : « cheilite perleche » sans accents');
+for (const q of ['menstruations', 'menorragies', 'regles abondantes', 'reglés']) { await page.fill('#sq', q); await page.waitForTimeout(300); const hrefs = await page.$$eval('.hit', (a) => a.map((x) => x.getAttribute('href'))); ok(hrefs.some((h) => h.includes('menstruations') || h.includes('lexique/sma') || h.includes('lexique/menstruations')), 'recherche « ' + q + ' » trouve les menstruations : ' + hrefs.slice(0, 4).join(',')); }
 await page.fill('#sq', 'zzzzqq');
 await page.waitForTimeout(300);
 ok(await page.locator('.empty').count() === 1, 'recherche : état vide');
@@ -100,6 +113,8 @@ ok(page.url().includes('recherche?q=ongles'), 'recherche depuis l’accueil');
 // 5. quiz
 const quiz = await page.evaluate(async () => (await import('./js/quiz.js')).QUIZ);
 ok(quiz.length === 12, 'quiz : 12 questions');
+ok(quiz.filter((q) => /règles|menstru/i.test(q.q + q.e)).length >= 2, 'quiz : au moins 2 questions sur les règles');
+ok(quiz.every((q) => (q.s || []).length >= 1), 'quiz : chaque question cite au moins une source');
 await go('#/quiz');
 await page.evaluate(() => localStorage.removeItem('fer.quizBest'));
 await page.click('text=Commencer le quiz');
@@ -128,7 +143,7 @@ await page.reload(); await page.waitForSelector('#h1');
 ok(await page.locator('#fav-btn[aria-pressed="true"]').count() === 1 && await page.locator('#read-btn[aria-pressed="true"]').count() === 1, 'favori et lecture gardés après rechargement');
 await go();
 ok(await page.locator('#favs .card').count() === 1, 'accueil : section « Mes favoris »');
-ok((await page.locator('#pg-count').innerText()).startsWith('1 section sur 8'), 'accueil : progression 1 sur 8');
+ok((await page.locator('#pg-count').innerText()).startsWith('1 section sur 9'), 'accueil : progression 1 sur 9');
 ok((await page.locator('.cards .card').nth(2).innerText()).includes('Lue'), 'carte marquée « Lue »');
 // lecture automatique : atteindre le bas de la section la marque comme lue
 await go('#/section/definition');
@@ -136,9 +151,9 @@ await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 await page.waitForTimeout(500);
 ok(await page.locator('#read-btn[aria-pressed="true"]').count() === 1, 'lecture automatique en bas de page');
 await go();
-ok((await page.locator('#pg-count').innerText()).startsWith('2 sections sur 8'), 'accueil : progression 2 sur 8');
+ok((await page.locator('#pg-count').innerText()).startsWith('2 sections sur 9'), 'accueil : progression 2 sur 9');
 await page.click('#pg-reset');
-ok((await page.locator('#pg-count').innerText()).startsWith('0 section sur 8'), 'progression remise à zéro');
+ok((await page.locator('#pg-count').innerText()).startsWith('0 section sur 9'), 'progression remise à zéro');
 await page.evaluate(() => localStorage.removeItem('fer.fav'));
 
 // 7. sources : tableau
@@ -233,7 +248,7 @@ ok(sw.ctrl, 'service worker actif et contrôle la page');
 ok(sw.keys.length === 1 && /^carence-en-fer-\d+\.\d+\.\d+/.test(sw.keys[0]), 'cache versionné : ' + sw.keys);
 await ctx.setOffline(true);
 await page.reload(); await page.waitForSelector('#h1');
-ok(await page.locator('ol.cards .card').count() === 8, 'hors ligne : l’accueil se charge');
+ok(await page.locator('ol.cards .card').count() === 9, 'hors ligne : l’accueil se charge');
 await page.goto(BASE + '#/section/signes'); await page.waitForSelector('#h1');
 ok((await page.locator('h1').innerText()) === 'Les 7 signes du post', 'hors ligne : une section s’ouvre');
 await page.goto(BASE + '#/sources'); await page.waitForSelector('.src-table');
@@ -256,6 +271,8 @@ if (process.argv.includes('--shots')) {
   await go('#/section/signes'); await page.locator('.sign-grid').scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, -70)); await shot(page, '02-signes-412x915');
   await page.locator('.sign-tile').nth(6).click(); await page.waitForTimeout(200); await page.evaluate(() => window.scrollBy(0, -70)); await shot(page, '03-signe7-412x915');
   await go('#/section/fer-oxygene'); await page.locator('figure.schema').scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, -80)); await shot(page, '04-schema-412x915');
+  await go('#/section/menstruations'); await page.evaluate(() => window.scrollTo(0, 0)); await shot(page, '11-menstruations-412x915');
+  await page.locator('figure.schema').scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, -80)); await shot(page, '12-menstruations-besoins-412x915');
   await go('#/quiz'); await page.click('text=Commencer le quiz'); await page.locator('.opt input').nth(quiz[0].a).check(); await page.click('button[type=submit]'); await shot(page, '05-quiz-412x915');
   await go('#/sources'); await page.locator('.src-table tbody tr').nth(0).scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, -60)); await shot(page, '06-sources-412x915');
   await page.emulateMedia({ colorScheme: 'dark' });

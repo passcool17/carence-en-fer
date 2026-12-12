@@ -2,9 +2,9 @@ import { SOURCES, CONSULTE } from './sources.js';
 import { SECTIONS, RAPPEL } from './content.js';
 import { LEXIQUE } from './lexique.js';
 import { QUIZ } from './quiz.js';
-import { art, signIcon, schema } from './art.js';
+import { art, signIcon, schema, besoins } from './art.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const srcIndex = Object.fromEntries(SOURCES.map((s, i) => [s.id, i + 1]));
@@ -152,6 +152,7 @@ function renderBlock(b, seen) {
         h('div', { class: 'acc-body' }, ...it.x.map((p, i) => h('p', null, rich(p, seen), i === it.x.length - 1 ? cites(it.s) : null))))));
       return h('div', { class: 'signes' }, grid, list);
     }
+    case 'besoins': { const f = h('figure', { class: 'schema' }); f.append(besoins()); return f; }
     case 'schema': { const f = h('figure', { class: 'schema' }); f.append(schema()); return f; }
     case 'srcmain': return h('ul', { class: 'src-chips' }, ...b.ids.map((s) => h('li', null, h('a', { href: `#/sources/${s}` }, h('span', { class: 'n' }, `[${srcIndex[s]}]`), ' ', shortName(srcById[s])))));
     default: return null;
@@ -204,7 +205,7 @@ function homeView() {
       .map(([id, t, d, href]) => h('li', null, h('a', { class: 'tile', href }, tileArt(id), h('strong', null, t), h('span', null, d)))));
   view('', figure('hero'),
     h('header', { class: 'page-head home-head' }, h('h1', { id: 'h1', tabindex: '-1' }, 'La carence en fer, expliquée simplement'),
-      h('p', { class: 'lead' }, 'Les 7 signes possibles d’un post de Doctors Overseas, expliqués et nuancés. Huit sections courtes, avec leurs sources : du fer à l’oxygène, les causes, la prise de sang, l’alimentation et les précautions.')),
+      h('p', { class: 'lead' }, 'Les 7 signes possibles d’un post de Doctors Overseas, expliqués et nuancés. Neuf sections courtes, avec leurs sources : du fer à l’oxygène, les causes, les règles abondantes, la prise de sang, l’alimentation et les précautions.')),
     disclaimer(true), progressCard(), form,
     h('h2', { class: 'sec-title' }, `Les ${SECTIONS.length} sections`), list, ...favBlock,
     h('h2', { class: 'sec-title' }, 'Pour aller plus loin'), extras, footer());

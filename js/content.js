@@ -1,6 +1,6 @@
-// Contenu des 8 sections. Balisage : **gras**, *italique*. Les termes du lexique sont liés automatiquement
+// Contenu des 9 sections. Balisage : **gras**, *italique*. Les termes du lexique sont liés automatiquement
 // (première occurrence par section). `s` = identifiants de js/sources.js cités pour le bloc.
-// Blocs : h, p, ul, note, cards, duo, stats, regions (dépliants), signes (les 7 signes du post), schema, srcmain.
+// Blocs : h, p, ul, note, cards, duo, stats, regions (dépliants), signes (les 7 signes du post), schema, besoins, srcmain.
 export const RAPPEL = 'Application éducative : aucun conseil médical. Ne prenez pas de fer sans avis médical, et consultez un professionnel de santé pour tout symptôme qui dure.';
 
 export const SECTIONS = [
@@ -58,7 +58,7 @@ export const SECTIONS = [
     blocs: [
       { t: 'p', x: 'L’infographie du post montre **7 signes possibles** de carence en fer. Les voici dans le même ordre, avec ce que disent les sources médicales. Pour chaque signe, une étiquette indique s’il est plutôt **évocateur** ou **peu spécifique**.', s: ['post'] },
       { t: 'signes', items: [
-        { n: 1, id: 'fatigue', nom: 'Fatigue', en: 'Fatigue', tag: 'Peu spécifique', x: ['Avec l’essoufflement à l’effort, c’est une plainte fréquente de l’anémie ferriprive, mais non spécifique. Mais la fatigue a d’innombrables causes : sommeil, stress, infection, thyroïde, dépression…', 'Un essai randomisé publié dans le *CMAJ* (198 femmes réglées, fatiguées, **sans anémie** mais avec une ferritine sous 50 µg/L) a comparé 80 mg de fer par jour à un placebo pendant 12 semaines : le score de fatigue a baissé de **47,7 %** avec le fer contre **28,8 %** avec le placebo. Le fer n’a pas changé la qualité de vie, l’humeur ou l’anxiété.'], s: ['nhlbi', 'spfer', 'vaucher'] },
+        { n: 1, id: 'fatigue', nom: 'Fatigue', en: 'Fatigue', tag: 'Peu spécifique', x: ['Avec l’essoufflement à l’effort, c’est une plainte fréquente de l’anémie ferriprive, mais non spécifique : la fatigue a d’innombrables causes : sommeil, stress, infection, thyroïde, dépression…', 'Un essai randomisé publié dans le *CMAJ* (198 femmes réglées, fatiguées, **sans anémie** mais avec une ferritine sous 50 µg/L) a comparé 80 mg de fer par jour à un placebo pendant 12 semaines : le score de fatigue a baissé de **47,7 %** avec le fer contre **28,8 %** avec le placebo. Le fer n’a pas changé la qualité de vie, l’humeur ou l’anxiété.'], s: ['nhlbi', 'spfer', 'vaucher'] },
         { n: 2, id: 'paupieres', nom: 'Paupières intérieures pâles', en: 'Pale inner eyelids', tag: 'Évocateur', x: ['On tire doucement la paupière du bas : la muqueuse (la **conjonctive**) est normalement bien rose ou rouge. Pâle, elle peut traduire une anémie.', 'Dans une étude de 302 patients hospitalisés, une conjonctive franchement pâle rendait une anémie sévère (hémoglobine ≤ 90 g/L) bien plus probable (rapport de vraisemblance 4,49). Mais une conjonctive normale **n’écarte pas** l’anémie (rapport 0,61). Conclusion des auteurs : une pâleur suffit pour demander une prise de sang.'], s: ['sheth', 'ahmad'] },
         { n: 3, id: 'cheveux', nom: 'Chute de cheveux', en: 'Hair shedding', tag: 'Peu spécifique', x: ['Le lien est **discuté**. Une revue du *Journal of the American Academy of Dermatology* conclut que certaines études relient la carence en fer à divers types de chute de cheveux, et d’autres non.', 'Selon cette revue, les preuves sont insuffisantes pour dépister la carence chez tous ceux qui perdent leurs cheveux, ou pour donner du fer à une personne carencée **sans anémie** dans ce seul but. Une revue de 2019 juge le rôle des minéraux « pas entièrement clair » et demande de grands essais.'], s: ['trost', 'almohanna'] },
         { n: 4, id: 'ongles-cassants', nom: 'Ongles cassants', en: 'Brittle nails', tag: 'Peu spécifique', x: ['Des ongles fragiles, qui se dédoublent ou se cassent, sont très courants : eau, détergents, âge, maladies de la peau… Ils ne suffisent pas à évoquer un manque de fer.', 'Les sources médicales consultées décrivent surtout un signe d’ongle plus typique de la carence : l’ongle **en cuillère** (signe suivant). Des ongles cassants avec d’autres signes (fatigue, pâleur) justifient toutefois d’en parler à un médecin.'], s: ['ahmad', 'spfer'] },
@@ -82,7 +82,7 @@ export const SECTIONS = [
     blocs: [
       { t: 'h', x: 'Quatre grandes familles de causes' },
       { t: 'cards', items: [
-        { k: 'Pertes de sang', x: 'Le sang est riche en fer : des pertes lentes et répétées vident les réserves. Règles abondantes, saignement digestif (ulcère, maladie inflammatoire, cancer du côlon), blessures ou chirurgie.', s: ['snook', 'nhlbi'] },
+        { k: 'Pertes de sang', x: 'Le sang est riche en fer : des pertes lentes et répétées vident les réserves. Règles abondantes (voir la section suivante), saignement digestif (ulcère, maladie inflammatoire, cancer du côlon), blessures ou chirurgie.', s: ['snook', 'nhlbi'] },
         { k: 'Apports trop faibles', x: 'Une alimentation pauvre en fer est la première cause dans le monde. Les régimes végétariens demandent plus de fer, car le fer des plantes est moins bien absorbé.', s: ['spfer', 'ods'] },
         { k: 'Absorption difficile', x: 'Maladie cœliaque, maladies inflammatoires de l’intestin, chirurgie de l’estomac ou de l’intestin : le fer est mal absorbé.', s: ['pasricha', 'nhlbi', 'cama19'] },
         { k: 'Besoins accrus', x: 'Croissance de l’enfant et de l’adolescent, grossesse : le corps a besoin de plus de fer.', s: ['cama19'] },
@@ -91,6 +91,52 @@ export const SECTIONS = [
       { t: 'p', x: 'Chez les femmes avant la ménopause, les causes les plus courantes sont les **règles** et la **grossesse**. Chez les hommes et les femmes après la ménopause, ce sont surtout les **pertes de sang digestives** et la malabsorption.', s: ['trost'] },
       { t: 'p', x: 'Selon les lignes directrices britanniques de gastroentérologie (BSG, 2021), environ **un tiers** des hommes et des femmes ménopausées qui ont une anémie ferriprive ont une maladie sous-jacente, le plus souvent dans le tube digestif.', s: ['snook'] },
       { t: 'note', x: '**Toujours chercher la cause.** Le *Lancet* recommande de chercher la cause chez toute personne carencée : penser à la maladie cœliaque, et faire un examen du tube digestif (endoscopie) chez l’homme et la femme ménopausée qui ont une anémie ferriprive.', s: ['pasricha', 'snook'] },
+    ],
+  },
+  {
+    id: 'menstruations', titre: 'Menstruations et carence en fer', court: 'Règles abondantes, besoins plus élevés, quand consulter.', duree: '5 min',
+    retenir: [
+      'Le sang contient du fer : à chaque cycle, les règles en font perdre. Avant la ménopause, c’est une cause majeure de carence.',
+      'Les saignements menstruels abondants (anciennement « ménorragies ») touchent jusqu’à une femme sur trois en âge d’avoir des enfants.',
+      'Repères du NIH : 18 mg de fer par jour pour une femme de 19 à 50 ans, contre 8 mg pour un homme adulte.',
+      'Des règles très abondantes ne sont pas « normales » : il faut en parler à un professionnel de santé.',
+    ],
+    blocs: [
+      { t: 'h', x: 'Pourquoi les règles font perdre du fer' },
+      { t: 'p', x: 'Le sang est riche en fer, car l’hémoglobine en contient. À chaque **menstruation**, le corps en perd, et l’alimentation doit remplacer ces pertes. Le NIH rappelle que les pertes de fer sont plus grandes chez les femmes qui ont leurs règles.', s: ['ods'] },
+      { t: 'p', x: 'Dans une étude britannique de **90 femmes** non ménopausées, la perte de fer par les règles et le type d’alimentation prédisaient le niveau des réserves, alors que la quantité totale de fer mangée, elle, n’était pas liée aux réserves. Une part importante des femmes avait une ferritine sous 10 µg/L (60 % dans le groupe qui mangeait de la viande rouge, 40 % chez les lacto-ovo-végétariennes, 20 % dans le groupe volaille et poisson).', s: ['harvey'] },
+      { t: 'stats', items: [
+        { n: '> 20 %', l: 'des femmes ont une carence en fer pendant leur vie reproductive' },
+        { n: 'jusqu’à 1 sur 3', l: 'femmes en âge d’avoir des enfants avec des saignements menstruels abondants' },
+        { n: '> 80 mL', l: 'seuil de « saignement menstruel abondant » dans la définition de référence' },
+      ], s: ['percy', 'mansour', 'spaub'] },
+      { t: 'h', x: 'Quand les règles sont-elles « abondantes » ?' },
+      { t: 'p', x: 'Le terme médical actuel est **saignements menstruels abondants** (*heavy menstrual bleeding*). L’ancien mot **ménorragie** a été remplacé dans la classification internationale (FIGO). La définition de référence : plus de 80 mL de sang par cycle, ou un saignement assez abondant pour gêner la vie quotidienne. À titre de repère, un cycle normal dure 24 à 38 jours, avec des règles de 2 à 7 jours et 5 à 80 mL de sang.', s: ['spaub'] },
+      { t: 'p', x: 'Personne ne mesure ses règles en millilitres. Le CDC et l’ACOG donnent des repères concrets. Il peut s’agir de règles abondantes si vous :', s: ['cdc', 'acog'] },
+      { t: 'ul', i: [
+        'changez de tampon ou de serviette en moins de 2 heures, ou en traversez un ou plusieurs chaque heure pendant plusieurs heures de suite ;',
+        'devez doubler vos protections, ou vous lever la nuit pour les changer ;',
+        'avez des règles qui durent plus de 7 jours (la durée habituelle est de 4 à 5 jours) ;',
+        'passez des caillots de la taille d’une pièce de 25 cents ou plus ;',
+        'sentez que le flux vous empêche de faire vos activités normales.',
+      ], s: ['cdc', 'acog'] },
+      { t: 'note', x: '**Abondant ne veut pas dire normal.** L’ACOG est clair : des règles abondantes ne sont pas normales, peuvent perturber la vie et peuvent signaler un problème de santé à traiter.', s: ['acog'] },
+      { t: 'h', x: 'Du saignement à l’anémie' },
+      { t: 'p', x: 'Des règles abondantes peuvent causer d’abord une carence en fer, puis, dans les cas sévères, une **anémie ferriprive**. L’ACOG précise qu’une anémie sévère peut causer de l’essoufflement et augmenter le risque de problèmes de cœur.', s: ['mansour', 'acog', 'cdc'] },
+      { t: 'p', x: 'Les causes des règles abondantes sont variées : **fibromes** et polypes, **adénomyose**, ovulation irrégulière (puberté, périménopause, syndrome des ovaires polykystiques, hypothyroïdie), troubles de la coagulation, médicaments comme les anticoagulants et l’aspirine, stérilet au cuivre, endométriose. Parfois, on ne trouve pas la cause. Il faut traiter les deux problèmes à la fois : les saignements et la carence en fer.', s: ['acog', 'cdc', 'percy'] },
+      { t: 'h', x: 'Des besoins en fer plus élevés' },
+      { t: 'besoins' },
+      { t: 'p', x: 'Ces repères du NIH (apports journaliers recommandés) valent pour des personnes en bonne santé : **8 mg** pour un homme adulte et pour une femme de 51 ans et plus, **15 mg** pour une adolescente de 14 à 18 ans, **18 mg** de 19 à 50 ans, **27 mg** pendant la grossesse. Ils ne remplacent pas l’avis d’un médecin : avec des règles très abondantes, c’est la prise de sang qui guide.', s: ['ods'] },
+      { t: 'p', x: 'Une revue de 22 lignes directrices sur les règles abondantes note que la plupart (16 sur 22) conseillent de **dépister l’anémie**. Elles divergent encore sur la mesure des réserves de fer : 11 sur 22 n’en disent rien. Le fer par la bouche est en général le premier traitement.', s: ['mansour'] },
+      { t: 'h', x: 'Quand consulter ?' },
+      { t: 'ul', i: [
+        'Si un ou plusieurs des repères ci-dessus s’appliquent à vos règles, surtout depuis plusieurs cycles.',
+        'Si vous êtes très fatiguée, essoufflée, pâle, étourdie, ou si vous avez les mains et les pieds froids.',
+        'Si vous remarquez plusieurs des 7 signes du post en même temps qu’un flux abondant.',
+        'Avant de prendre un supplément de fer : la prise de sang d’abord, puis l’avis du médecin.',
+        'En urgence : essoufflement important ou douleur dans la poitrine.',
+      ], s: ['cdc', 'acog', 'nhlbi'] },
+      { t: 'note', x: '**Astuce pour la visite.** Notez avant le rendez-vous la date de début, la durée et l’abondance de vos règles sur plusieurs cycles (calendrier ou application). Cela aide le professionnel de santé à poser les bonnes questions.', s: ['acog', 'cdc'] },
     ],
   },
   {
@@ -175,10 +221,11 @@ export const SECTIONS = [
       'Carence en fer = réserves basses ; anémie ferriprive = hémoglobine trop basse à cause du manque de fer.',
       'Le fer de l’hémoglobine transporte l’oxygène.',
       'Les 7 signes du post sont possibles, pas une preuve.',
+      'Règles abondantes : une cause fréquente de carence avant la ménopause.',
       'La prise de sang (ferritine, hémoglobine) confirme ; la cause doit être cherchée.',
     ],
     blocs: [
-      { t: 'h', x: 'En 8 phrases' },
+      { t: 'h', x: 'En 9 phrases' },
       { t: 'ul', i: [
         'La carence en fer, c’est des réserves trop basses ; l’anémie ferriprive vient quand l’hémoglobine baisse.',
         'Le fer de l’hémoglobine transporte l’oxygène des poumons vers les organes.',
@@ -187,8 +234,9 @@ export const SECTIONS = [
         'La ferritine mesure les réserves ; l’hémoglobine dit s’il y a une anémie.',
         'Le fer héminique (viandes, poissons) est mieux absorbé ; la vitamine C aide le fer des plantes.',
         'Le fer se prend avec un avis médical : trop de fer est dangereux.',
+        'Avant la ménopause, des règles abondantes sont une cause majeure de carence : elles ne sont pas « normales » et méritent une consultation.',
         'Chez l’homme et après la ménopause, une anémie ferriprive doit faire chercher un saignement digestif.',
-      ], s: ['post', 'pasricha', 'cama19', 'snook'] },
+      ], s: ['post', 'pasricha', 'cama19', 'snook', 'mansour', 'acog'] },
       { t: 'h', x: 'Les chiffres à connaître' },
       { t: 'stats', items: [
         { n: '> 1,2 milliard', l: 'personnes avec une anémie ferriprive dans le monde' },

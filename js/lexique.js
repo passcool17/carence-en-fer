@@ -23,4 +23,8 @@ export const LEXIQUE = [
   { id: 'myoglobine', terme: 'Myoglobine', variantes: ['myoglobine'], def: 'Protéine des muscles qui contient du fer et stocke de l’oxygène.', src: ['ods'] },
   { id: 'polyphenols', terme: 'Polyphénols', variantes: ['polyphénols'], def: 'Composés de certaines plantes et du thé, qui peuvent freiner l’absorption du fer non héminique.', src: ['ods', 'nhlbi'] },
   { id: 'phytates', terme: 'Phytates', variantes: ['phytates'], def: 'Composés des céréales et des légumineuses qui freinent l’absorption du fer non héminique.', src: ['ods'] },
+  { id: 'menstruations', terme: 'Menstruations (règles)', variantes: ['menstruations', 'menstruation'], def: 'Saignement mensuel de l’utérus. Le sang emporte du fer : chaque cycle représente une perte.', src: ['ods', 'harvey'] },
+  { id: 'sma', terme: 'Saignements menstruels abondants (ménorragies)', variantes: ['saignements menstruels abondants', 'ménorragies', 'ménorragie'], def: 'Règles assez abondantes pour gêner la vie quotidienne, ou de plus de 80 mL de sang par cycle. Le mot « ménorragie » est l’ancien terme. Cause fréquente de carence en fer.', src: ['spaub', 'cdc', 'acog'] },
+  { id: 'fibromes', terme: 'Fibromes', variantes: ['fibromes'], def: 'Excroissances non cancéreuses de la paroi de l’utérus, une cause possible de règles abondantes.', src: ['acog', 'cdc'] },
+  { id: 'adenomyose', terme: 'Adénomyose', variantes: ['adénomyose'], def: 'Présence de tissu de la muqueuse de l’utérus dans sa paroi musculaire, une cause possible de règles abondantes.', src: ['acog'] },
 ];

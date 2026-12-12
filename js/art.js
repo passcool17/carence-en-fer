@@ -8,6 +8,7 @@ const GLYPHS = {
   causes: '<path d="M160 50c18 26 28 42 28 58a28 28 0 0 1-56 0c0-16 10-32 28-58z"/><path d="M150 112a12 12 0 0 0 12 10"/>',
   diagnostic: '<path d="M140 50v70a20 20 0 0 0 40 0V50"/><path d="M132 50h56M140 92h40"/><path d="M210 70h26M210 90h18M210 110h26"/>',
   alimentation: '<path d="M96 120c0-34 22-54 52-54s52 20 52 54z"/><path d="M90 120h116"/><path d="M220 64c10 6 14 20 6 32M232 58c-4 8-2 14 4 18"/>',
+  menstruations: '<rect x="116" y="60" width="88" height="74" rx="10"/><path d="M116 84h88M140 52v16M180 52v16"/><path d="M160 96c8 10 12 15 12 21a12 12 0 0 1-24 0c0-6 4-11 12-21z"/>',
   'prise-en-charge': '<rect x="118" y="56" width="84" height="72" rx="12"/><path d="M160 72v40M140 92h40"/>',
   resume: '<rect x="112" y="52" width="96" height="84" rx="10"/><path d="M130 80l8 8 14-16M162 82h30M130 108l8 8 14-16M162 110h30"/>',
   lexique: '<path d="M96 134l30-76h8l30 76"/><path d="M110 108h40"/><path d="M196 62v72M196 62h28a16 16 0 0 1 0 34h-28"/>',
@@ -51,6 +52,16 @@ export function schema() {
     <text x="300" y="112" class="s-lab">Oxygène</text><text x="300" y="128" class="s-sub">aux organes</text>
     <g class="s-fe"><circle cx="176" cy="63" r="9"/><text x="176" y="67">Fe</text></g>
     <text x="180" y="160" class="s-foot">Moins de fer → moins d’hémoglobine</text><text x="180" y="180" class="s-foot">→ moins d’oxygène livré aux organes</text>`;
+  return svg;
+}
+
+// Besoins quotidiens en fer (mg), repères du NIH ODS : barres horizontales.
+export function besoins() {
+  const rows = [['Homme adulte', 8], ['Femme de 51 ans et plus', 8], ['Femme de 19 à 50 ans', 18], ['Grossesse', 27]];
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 360 210'); svg.setAttribute('class', 'schema-svg'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-labelledby', 'besoins-t');
+  const bars = rows.map(([l, v], i) => { const y = 44 + i * 40, w = v * 9.5; return `<text x="14" y="${y}" class="b-lab">${l}</text><rect x="14" y="${y + 6}" width="${w}" height="16" rx="4" class="${v > 8 ? 'b-hl' : 'b-bar'}"/><text x="${20 + w}" y="${y + 19}" class="b-val">${v} mg</text>`; }).join('');
+  svg.innerHTML = `<title id="besoins-t">Apports journaliers recommandés en fer : homme adulte 8 mg, femme de 51 ans et plus 8 mg, femme de 19 à 50 ans 18 mg, grossesse 27 mg</title><rect width="360" height="210" rx="14" class="a-bg"/><text x="14" y="24" class="b-title">Fer recommandé par jour (NIH)</text>${bars}`;
   return svg;
 }
 

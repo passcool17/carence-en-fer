@@ -232,3 +232,5 @@ summary span .tag { margin-left: var(--s2); }
 @media (min-width: 700px) { .sign-grid { grid-template-columns: repeat(4, 1fr); } .sign-grid li:last-child { grid-column: auto; } }
 @media (prefers-reduced-motion: reduce) { .sign-tile { transition: none; } .sign-tile:hover { transform: none; } }
 .schema-svg .a-bg { fill: var(--tint); }
+.schema-svg .b-lab { font: 600 11.5px var(--sans); fill: var(--ink); text-anchor: start; } .schema-svg .b-val { font: 700 12px var(--sans); fill: var(--ink); text-anchor: start; } .schema-svg .b-title { font: 700 12px var(--sans); fill: var(--brand); text-anchor: start; }
+.schema-svg .b-bar { fill: var(--brand); fill-opacity: .55; } .schema-svg .b-hl { fill: var(--accent-solid); }
