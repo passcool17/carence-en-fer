@@ -66,7 +66,7 @@ await page.getByRole('link', { name: /règle pour les enfants et les adolescents
 await page.waitForFunction(() => document.querySelector('#h1')?.textContent === 'Prise en charge et précautions');
 ok(page.url().includes('#/section/prise-en-charge'), 'lien de la section 5 vers Prise en charge');
 const pc = await page.locator('#main').innerText();
-for (const need of ['Enfants et adolescents : la règle à retenir', 'Pas de supplément de fer chez un enfant ou un adolescent sans prise de sang (ferritine et hémoglobine) et sans l’avis d’un médecin ou d’un pharmacien', 'Effets digestifs., .constipation., 'passer inaperçue', 'Risque d’excès', 'En attendant le bilan', 'vitamine C', 'produits laitiers', 'thé noir', 'Application éducative : aucun conseil médical']) ok(pc.includes(need), 'section 8 règle ados : ' + need);
+for (const need of ['Enfants et adolescents : la règle à retenir', 'Pas de supplément de fer chez un enfant ou un adolescent sans prise de sang (ferritine et hémoglobine) et sans l’avis d’un médecin ou d’un pharmacien', 'Effets digestifs', 'constipation', 'passer inaperçue', 'Risque d’excès', 'En attendant le bilan', 'vitamine C', 'produits laitiers', 'thé noir', 'Application éducative : aucun conseil médical']) ok(pc.includes(need), 'section 8 règle ados : ' + need);
 ok(await page.locator('.note').filter({ hasText: 'Pas de supplément de fer chez un enfant' }).count() === 1, 'règle mise en évidence (encadré)');
 await page.getByRole('link', { name: /Voir la section Alimentation/ }).click();
 await page.waitForFunction(() => document.querySelector('#h1')?.textContent === 'Alimentation et absorption');
