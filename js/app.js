@@ -4,7 +4,7 @@ import { LEXIQUE } from './lexique.js';
 import { QUIZ } from './quiz.js';
 import { art, signIcon, schema, besoins } from './art.js';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const srcIndex = Object.fromEntries(SOURCES.map((s, i) => [s.id, i + 1]));
@@ -153,6 +153,7 @@ function renderBlock(b, seen) {
       return h('div', { class: 'signes' }, grid, list);
     }
     case 'besoins': { const f = h('figure', { class: 'schema' }); f.append(besoins()); return f; }
+    case 'lien': return h('p', { class: 'goto' }, h('a', { class: 'btn ghost', href: '#/section/' + b.id }, b.x, ' ›'));
     case 'schema': { const f = h('figure', { class: 'schema' }); f.append(schema()); return f; }
     case 'srcmain': return h('ul', { class: 'src-chips' }, ...b.ids.map((s) => h('li', null, h('a', { href: `#/sources/${s}` }, h('span', { class: 'n' }, `[${srcIndex[s]}]`), ' ', shortName(srcById[s])))));
     default: return null;

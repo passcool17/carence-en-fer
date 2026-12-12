@@ -27,4 +27,6 @@ export const LEXIQUE = [
   { id: 'sma', terme: 'Saignements menstruels abondants (ménorragies)', variantes: ['saignements menstruels abondants', 'ménorragies', 'ménorragie'], def: 'Règles assez abondantes pour gêner la vie quotidienne, ou de plus de 80 mL de sang par cycle. Le mot « ménorragie » est l’ancien terme. Cause fréquente de carence en fer.', src: ['spaub', 'cdc', 'acog'] },
   { id: 'fibromes', terme: 'Fibromes', variantes: ['fibromes'], def: 'Excroissances non cancéreuses de la paroi de l’utérus, une cause possible de règles abondantes.', src: ['acog', 'cdc'] },
   { id: 'adenomyose', terme: 'Adénomyose', variantes: ['adénomyose'], def: 'Présence de tissu de la muqueuse de l’utérus dans sa paroi musculaire, une cause possible de règles abondantes.', src: ['acog'] },
+  { id: 'adolescence', terme: 'Adolescence', variantes: ['adolescence'], def: 'Période de croissance rapide entre l’enfance et l’âge adulte. Chez les filles, elle coïncide souvent avec le début des règles : les besoins en fer augmentent.', src: ['duggi', 'ods'] },
+  { id: 'supplement', terme: 'Supplément de fer', variantes: ['supplément de fer', 'suppléments de fer'], def: 'Comprimé, gouttes ou autre produit qui apporte du fer. Il se prend seulement si une carence est confirmée et avec l’avis d’un médecin ou d’un pharmacien.', src: ['nhlbi', 'ods'] },
 ];

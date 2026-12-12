@@ -1,6 +1,6 @@
 // Contenu des 9 sections. Balisage : **gras**, *italique*. Les termes du lexique sont liés automatiquement
 // (première occurrence par section). `s` = identifiants de js/sources.js cités pour le bloc.
-// Blocs : h, p, ul, note, cards, duo, stats, regions (dépliants), signes (les 7 signes du post), schema, besoins, srcmain.
+// Blocs : h, p, ul, note, cards, duo, stats, regions (dépliants), signes (les 7 signes du post), schema, besoins, lien, srcmain.
 export const RAPPEL = 'Application éducative : aucun conseil médical. Ne prenez pas de fer sans avis médical, et consultez un professionnel de santé pour tout symptôme qui dure.';
 
 export const SECTIONS = [
@@ -94,7 +94,7 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'menstruations', titre: 'Menstruations et carence en fer', court: 'Règles abondantes, besoins plus élevés, quand consulter.', duree: '5 min',
+    id: 'menstruations', titre: 'Menstruations et carence en fer', court: 'Règles abondantes, adolescence, besoins plus élevés, quand consulter.', duree: '5 min',
     retenir: [
       'Le sang contient du fer : à chaque cycle, les règles en font perdre. Avant la ménopause, c’est une cause majeure de carence.',
       'Les saignements menstruels abondants (anciennement « ménorragies ») touchent jusqu’à une femme sur trois en âge d’avoir des enfants.',
@@ -128,6 +128,15 @@ export const SECTIONS = [
       { t: 'besoins' },
       { t: 'p', x: 'Ces repères du NIH (apports journaliers recommandés) valent pour des personnes en bonne santé : **8 mg** pour un homme adulte et pour une femme de 51 ans et plus, **15 mg** pour une adolescente de 14 à 18 ans, **18 mg** de 19 à 50 ans, **27 mg** pendant la grossesse. Ils ne remplacent pas l’avis d’un médecin : avec des règles très abondantes, c’est la prise de sang qui guide.', s: ['ods'] },
       { t: 'p', x: 'Une revue de 22 lignes directrices sur les règles abondantes note que la plupart (16 sur 22) conseillent de **dépister l’anémie**. Elles divergent encore sur la mesure des réserves de fer : 11 sur 22 n’en disent rien. Le fer par la bouche est en général le premier traitement.', s: ['mansour'] },
+      { t: 'h', x: 'L’adolescence : croissance et début des règles' },
+      { t: 'p', x: 'Autour de **13 ans**, deux choses se cumulent chez beaucoup de filles : la **poussée de croissance** de l’adolescence et le **début des règles** (les premières règles). Les deux augmentent les besoins en fer. Les réserves peuvent donc baisser vite, surtout si les règles sont abondantes.', s: ['duggi', 'ods', 'aap'] },
+      { t: 'p', x: 'Le NIH compte les **adolescentes** parmi les groupes qui risquent de ne pas avoir assez de fer, avec les jeunes enfants, les femmes enceintes et les femmes avant la ménopause.', s: ['ods'] },
+      { t: 'cards', items: [
+        { k: '9 à 13 ans', x: '**8 mg** de fer par jour, pour les filles comme pour les garçons (repère du NIH).', s: ['ods'] },
+        { k: '14 à 18 ans', x: '**15 mg** par jour pour les filles, contre **11 mg** pour les garçons du même âge : l’écart vient surtout des règles.', s: ['ods'] },
+      ] },
+      { t: 'p', x: 'Chez une adolescente, une fatigue, une pâleur ou des règles abondantes méritent d’en parler à un professionnel de santé. Et surtout : **pas de supplément de fer sans prise de sang ni avis médical** (voir la section « Prise en charge et précautions »).', s: ['aap', 'nhlbi'] },
+      { t: 'lien', id: 'prise-en-charge', x: 'Voir la règle pour les enfants et les adolescents' },
       { t: 'h', x: 'Quand consulter ?' },
       { t: 'ul', i: [
         'Si un ou plusieurs des repères ci-dessus s’appliquent à vos règles, surtout depuis plusieurs cycles.',
@@ -193,6 +202,7 @@ export const SECTIONS = [
       'Le traitement se décide avec un médecin, après une prise de sang.',
       'Le fer par la bouche est le premier choix dans la plupart des cas ; le fer en perfusion existe aussi.',
       'Trop de fer est dangereux : hémochromatose, intoxication des enfants.',
+      'Enfants et adolescents : pas de supplément de fer sans prise de sang ni avis d’un médecin ou d’un pharmacien.',
       'Consultez si des signes durent, ou en cas de saignement.',
     ],
     blocs: [
@@ -211,6 +221,22 @@ export const SECTIONS = [
         { k: 'Infections', x: 'Dans les régions où le paludisme est fréquent, le fer doit être donné avec des mesures de prévention et de traitement du paludisme.', s: ['cama19', 'ods'] },
       ] },
       { t: 'p', x: 'Environ 1 personne blanche sur 10 porte la mutation la plus courante du gène HFE (C282Y), mais seulement 4,4 sur 1 000 en ont deux copies et peuvent développer une hémochromatose.', s: ['ods'] },
+      { t: 'h', x: 'Enfants et adolescents : la règle à retenir' },
+      { t: 'note', x: '**Pas de supplément de fer chez un enfant ou un adolescent sans prise de sang (ferritine et hémoglobine) et sans l’avis d’un médecin ou d’un pharmacien.**', s: ['nhlbi', 'aap', 'pasricha'] },
+      { t: 'p', x: 'Pourquoi vérifier avant ?', s: ['nhlbi'] },
+      { t: 'ul', i: [
+        '**Les signes ne prouvent rien.** La fatigue et les autres signes ont beaucoup d’autres causes. Seule la prise de sang dit s’il y a une carence.',
+        '**Effets digestifs.** Les suppléments de fer causent fréquemment de la constipation ou de la diarrhée, parfois des nausées, des vomissements ou des maux de ventre, surtout à forte dose.',
+        '**Une autre cause peut passer inaperçue.** Donner du fer « au cas où » peut cacher la vraie cause, par exemple un saignement.',
+        '**Risque d’excès.** Trop de fer est dangereux. Chez les jeunes enfants, une surdose accidentelle de produits contenant du fer peut être mortelle : on les range hors de portée.',
+      ], s: ['nhlbi', 'ods', 'pasricha', 'cama19'] },
+      { t: 'h', x: 'En attendant le bilan : des gestes alimentaires sans risque' },
+      { t: 'cards', items: [
+        { k: 'Aliments riches en fer', x: 'Viande rouge, volaille, poisson, lentilles, haricots, céréales enrichies en fer. Une alimentation variée aide à couvrir les besoins.', s: ['ods', 'nhlbi'] },
+        { k: 'Avec de la vitamine C', x: 'Au même repas, un aliment riche en **vitamine C** aide à absorber le fer des plantes : orange, poivron, fraises, kiwi, tomate.', s: ['ods', 'nhlbi'] },
+        { k: 'Pas au même repas', x: 'Évitez le lait et les produits laitiers (calcium), et le thé noir, **exactement au même moment** qu’un repas riche en fer végétal. À un autre moment de la journée, ils ne posent pas de problème.', s: ['ods', 'nhlbi'] },
+      ] },
+      { t: 'lien', id: 'alimentation', x: 'Voir la section Alimentation et absorption' },
       { t: 'h', x: 'Quand consulter ?' },
       { t: 'ul', i: ['Une fatigue, un essoufflement ou une pâleur qui durent.', 'Des règles très abondantes, du sang dans les selles ou des selles noires.', 'Un ou plusieurs des 7 signes, surtout s’ils s’accumulent.', 'Avant de prendre un supplément de fer, en particulier pour un enfant, pendant la grossesse ou avec une maladie chronique.', 'En urgence : douleur dans la poitrine ou essoufflement important.'], s: ['nhlbi', 'snook'] },
     ],
@@ -234,9 +260,10 @@ export const SECTIONS = [
         'La ferritine mesure les réserves ; l’hémoglobine dit s’il y a une anémie.',
         'Le fer héminique (viandes, poissons) est mieux absorbé ; la vitamine C aide le fer des plantes.',
         'Le fer se prend avec un avis médical : trop de fer est dangereux.',
+        'Chez un enfant ou un adolescent, pas de supplément de fer sans prise de sang (ferritine et hémoglobine) ni avis d’un médecin ou d’un pharmacien. En attendant, des aliments riches en fer avec de la vitamine C.',
         'Avant la ménopause, des règles abondantes sont une cause majeure de carence : elles ne sont pas « normales » et méritent une consultation.',
         'Chez l’homme et après la ménopause, une anémie ferriprive doit faire chercher un saignement digestif.',
-      ], s: ['post', 'pasricha', 'cama19', 'snook', 'mansour', 'acog'] },
+      ], s: ['post', 'pasricha', 'cama19', 'snook', 'mansour', 'acog', 'ods', 'aap'] },
       { t: 'h', x: 'Les chiffres à connaître' },
       { t: 'stats', items: [
         { n: '> 1,2 milliard', l: 'personnes avec une anémie ferriprive dans le monde' },

@@ -58,6 +58,24 @@ ok(await page.locator('figure.schema svg[role=img] title').count() === 1, 'sché
 await go('#/section/diagnostic');
 const marq = (await page.$$eval('.acc summary', (a) => a.map((x) => x.textContent))).join(' ');
 for (const need of ['Ferritine', 'Hémoglobine', 'VGM', 'Saturation de la transferrine']) ok(marq.includes(need), 'diagnostic : ' + need);
+// v1.2.0 : adolescence et règle sur les suppléments
+await go('#/section/menstruations');
+const ad = await page.locator('#main').innerText();
+for (const need of ['L’adolescence : croissance et début des règles', '13 ans', 'poussée de croissance', '9 à 13 ans', '8 mg', '14 à 18 ans', '15 mg', 'Application éducative : aucun conseil médical']) ok(ad.includes(need), 'section 5 adolescence : ' + need);
+await page.getByRole('link', { name: /règle pour les enfants et les adolescents/ }).click();
+await page.waitForFunction(() => document.querySelector('#h1')?.textContent === 'Prise en charge et précautions');
+ok(page.url().includes('#/section/prise-en-charge'), 'lien de la section 5 vers Prise en charge');
+const pc = await page.locator('#main').innerText();
+for (const need of ['Enfants et adolescents : la règle à retenir', 'Pas de supplément de fer chez un enfant ou un adolescent sans prise de sang (ferritine et hémoglobine) et sans l’avis d’un médecin ou d’un pharmacien', 'Effets digestifs., .constipation., 'passer inaperçue', 'Risque d’excès', 'En attendant le bilan', 'vitamine C', 'produits laitiers', 'thé noir', 'Application éducative : aucun conseil médical']) ok(pc.includes(need), 'section 8 règle ados : ' + need);
+ok(await page.locator('.note').filter({ hasText: 'Pas de supplément de fer chez un enfant' }).count() === 1, 'règle mise en évidence (encadré)');
+await page.getByRole('link', { name: /Voir la section Alimentation/ }).click();
+await page.waitForFunction(() => document.querySelector('#h1')?.textContent === 'Alimentation et absorption');
+ok(page.url().includes('#/section/alimentation'), 'lien vers la section Alimentation');
+await go('#/section/resume');
+ok((await page.locator('#main').innerText()).includes('pas de supplément de fer sans prise de sang'), 'résumé : règle ados mentionnée');
+await go('#/lexique');
+ok(await page.locator('#lex-adolescence').count() === 1 && await page.locator('#lex-supplement').count() === 1, 'lexique : adolescence et supplément de fer');
+
 await go('#/');
 const titres = await page.$$eval('ol.cards .card strong', (a) => a.map((x) => x.textContent));
 ok(titres.length === 9, '9 sections : ' + titres.join(' | '));
@@ -102,6 +120,7 @@ await page.fill('#sq', 'cheilite perleche');
 await page.waitForTimeout(300);
 ok(await page.locator('.hit').count() >= 2, 'recherche : « cheilite perleche » sans accents');
 for (const q of ['menstruations', 'menorragies', 'regles abondantes', 'reglés']) { await page.fill('#sq', q); await page.waitForTimeout(300); const hrefs = await page.$$eval('.hit', (a) => a.map((x) => x.getAttribute('href'))); ok(hrefs.some((h) => h.includes('menstruations') || h.includes('lexique/sma') || h.includes('lexique/menstruations')), 'recherche « ' + q + ' » trouve les menstruations : ' + hrefs.slice(0, 4).join(',')); }
+for (const [q, want] of [['adolescent', 'menstruations'], ['13 ans', 'menstruations'], ['pharmacien', 'prise-en-charge']]) { await page.fill('#sq', q); await page.waitForTimeout(300); const hrefs = await page.$$eval('.hit', (a) => a.map((x) => x.getAttribute('href'))); ok(hrefs.some((h) => h.includes(want)), 'recherche « ' + q + ' » trouve ' + want + ' : ' + hrefs.slice(0, 4).join(',')); }
 await page.fill('#sq', 'zzzzqq');
 await page.waitForTimeout(300);
 ok(await page.locator('.empty').count() === 1, 'recherche : état vide');
@@ -273,6 +292,8 @@ if (process.argv.includes('--shots')) {
   await go('#/section/fer-oxygene'); await page.locator('figure.schema').scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, -80)); await shot(page, '04-schema-412x915');
   await go('#/section/menstruations'); await page.evaluate(() => window.scrollTo(0, 0)); await shot(page, '11-menstruations-412x915');
   await page.locator('figure.schema').scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, -80)); await shot(page, '12-menstruations-besoins-412x915');
+  await go('#/section/menstruations'); await page.getByText('L’adolescence : croissance et début des règles').scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, -70)); await shot(page, '13-adolescence-412x915');
+  await go('#/section/prise-en-charge'); await page.getByText('Enfants et adolescents : la règle à retenir').scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, -70)); await shot(page, '14-regle-ados-412x915');
   await go('#/quiz'); await page.click('text=Commencer le quiz'); await page.locator('.opt input').nth(quiz[0].a).check(); await page.click('button[type=submit]'); await shot(page, '05-quiz-412x915');
   await go('#/sources'); await page.locator('.src-table tbody tr').nth(0).scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, -60)); await shot(page, '06-sources-412x915');
   await page.emulateMedia({ colorScheme: 'dark' });
