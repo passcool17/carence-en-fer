@@ -434,7 +434,7 @@ for (const [w, hgt, nm] of [[915, 412, 'paysage'], [1280, 800, 'bureau']]) {
 
   // version
   await go();
-  ok(((await page.locator('footer.foot').innerText()).replace(/[\u00a0\u202f]/g, ' ')).includes('1.3.0'), 'pied de page : version 1.3.0');
+  ok(((await page.locator('footer.foot').innerText()).replace(/[\u00a0\u202f]/g, ' ')).includes('1.3.1'), 'pied de page : version 1.3.1');
 
   if (process.argv.includes('--shots')) {
     await go('#/section/prise-en-charge'); await page.getByText('Enfants et adolescents : la règle à retenir').scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, -70)); await shot(page, 'portrait-s8');

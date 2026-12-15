@@ -5,7 +5,7 @@ import { QUIZ } from './quiz.js';
 import { art, signIcon, schema, besoins } from './art.js';
 import { initLiens, sectionNode, constellationNode, piedNode, noteRetour, highlight, arrive } from './liens.js';
 
-export const VERSION = '1.3.0';
+export const VERSION = '1.3.1';
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const srcIndex = Object.fromEntries(SOURCES.map((s, i) => [s.id, i + 1]));
