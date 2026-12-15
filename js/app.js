@@ -3,8 +3,9 @@ import { SECTIONS, RAPPEL } from './content.js';
 import { LEXIQUE } from './lexique.js';
 import { QUIZ } from './quiz.js';
 import { art, signIcon, schema, besoins } from './art.js';
+import { initLiens, sectionNode, constellationNode, piedNode, noteRetour, highlight, arrive } from './liens.js';
 
-export const VERSION = '1.2.1';
+export const VERSION = '1.3.0';
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const srcIndex = Object.fromEntries(SOURCES.map((s, i) => [s.id, i + 1]));
@@ -165,7 +166,7 @@ function renderBlock(b, seen) {
       const grid = h('ol', { class: 'sign-grid', 'aria-label': 'Les 7 signes, dans l’ordre du post' }, ...b.items.map((it) => h('li', null, h('a', { class: 'sign-tile', href: '#/section/signes', 'data-sign': it.id, onclick: (e) => { e.preventDefault(); const d = document.getElementById('sig-' + it.id); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary')?.focus({ preventScroll: true }); } } },
         h('span', { class: 'sign-n', 'aria-hidden': 'true' }, String(it.n)), signIcon(it.id, 52), h('span', { class: 'sign-l' }, it.nom)))));
       const list = h('div', { class: 'acc signs' }, ...b.items.map((it) => h('details', { id: 'sig-' + it.id, class: 'sign-d' }, h('summary', null, h('span', { class: 'sign-sum' }, h('span', { class: 'sign-n', 'aria-hidden': 'true' }, String(it.n)), signIcon(it.id, 40), h('span', { class: 'sign-name' }, h('span', { class: 'vh' }, 'Signe ' + it.n + ' : '), it.nom, h('span', { class: 'sign-en', lang: 'en' }, it.en)), h('span', { class: 'tag' }, it.tag))),
-        h('div', { class: 'acc-body' }, ...it.x.map((p, i) => h('p', null, rich(p, seen), i === it.x.length - 1 ? cites(it.s) : null))))));
+        h('div', { class: 'acc-body' }, ...it.x.map((p, i) => h('p', null, rich(p, seen), i === it.x.length - 1 ? cites(it.s) : null)), sectionNode('section/signes/' + it.id)))));
       return h('div', { class: 'signes' }, grid, list);
     }
     case 'besoins': { const f = h('figure', { class: 'schema' }); f.append(besoins()); return f; }
@@ -178,7 +179,7 @@ function renderBlock(b, seen) {
 
 /* ---------- vues ---------- */
 function disclaimer(home) { return h('aside', { class: 'rappel', role: 'note' }, h('strong', null, 'Important : '), home ? 'Application éducative : aucun conseil médical. Elle ne remplace pas l’avis d’un médecin ; ne prenez pas de fer sans avis médical.' : RAPPEL); }
-function footer() { return h('footer', { class: 'foot' }, h('p', null, 'Application éducative : aucun conseil médical. Consultez un professionnel de santé pour tout symptôme.'), h('p', { class: 'muted' }, `Version ${VERSION} · sources consultées le ${CONSULTE}`)); }
+function footer() { return h('footer', { class: 'foot' }, h('p', null, 'Application éducative : aucun conseil médical. Consultez un professionnel de santé pour tout symptôme.'), h('p', { class: 'muted' }, `Version ${VERSION} · sources consultées le ${CONSULTE}`), piedNode()); }
 function view(title, ...kids) { main.replaceChildren(...kids.flat().filter(Boolean)); frTypoTree(main); document.title = title ? `${title} · Carence en fer` : 'Carence en fer : comprendre les signes'; }
 function pageHead(eyebrow, title, lead) { return h('header', { class: 'page-head' }, eyebrow && h('p', { class: 'eyebrow' }, eyebrow), h('h1', { id: 'h1', tabindex: '-1' }, title), lead && h('p', { class: 'lead' }, lead)); }
 const starIcon = () => svgIcon('<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.600l6.1-.8z"/>', 22);
@@ -225,10 +226,10 @@ function homeView() {
       h('p', { class: 'lead' }, 'Les 7 signes possibles d’un post de Doctors Overseas, expliqués et nuancés. Neuf sections courtes, avec leurs sources : du fer à l’oxygène, les causes, les règles abondantes, la prise de sang, l’alimentation et les précautions.')),
     disclaimer(true), progressCard(), form,
     h('h2', { class: 'sec-title' }, `Les ${SECTIONS.length} sections`), list, ...favBlock,
-    h('h2', { class: 'sec-title' }, 'Pour aller plus loin'), extras, footer());
+    h('h2', { class: 'sec-title' }, 'Pour aller plus loin'), extras, constellationNode(), footer());
 }
 
-function sectionView(id) {
+function sectionView(id, sub) {
   const sec = secById[id]; if (!sec) return notFound();
   const i = SECTIONS.indexOf(sec); const seen = new Set();
   store.set('last', sec.id);
@@ -253,7 +254,7 @@ function sectionView(id) {
     pageHead(`Section ${i + 1} sur ${SECTIONS.length} · ${sec.duree} de lecture`, sec.titre, sec.court),
     h('div', { class: 'actions' }, favBtn, readBtn), live,
     h('section', { class: 'retenir', 'aria-labelledby': 'rt' }, h('h2', { id: 'rt' }, 'L’essentiel'), h('ul', { class: 'list' }, ...sec.retenir.map((x) => h('li', null, x)))),
-    body, lexBar, disclaimer(),
+    body, sectionNode('section/' + sec.id), lexBar, disclaimer(),
     h('section', { class: 'fiche-src', 'aria-labelledby': 'fs' }, h('h2', { id: 'fs' }, 'Sources de cette section'),
       h('ul', { class: 'src-chips' }, ...ids.map((s) => h('li', null, h('a', { href: `#/sources/${s}` }, h('span', { class: 'n' }, `[${srcIndex[s]}]`), ' ', shortName(srcById[s]))))),
       h('p', null, h('a', { class: 'btn ghost', href: '#/sources' }, 'Voir le tableau complet des sources'))),
@@ -456,16 +457,20 @@ function setTab(name) { document.querySelectorAll('#tabs a').forEach((a) => { if
 function route(first) {
   const raw = location.hash.replace(/^#\/?/, ''); const [path, query = ''] = raw.split('?'); const parts = path.split('/').filter(Boolean);
   const params = new URLSearchParams(query);
-  const [a, b] = parts;
+  const [a, b, c] = parts;
   sectionIO?.disconnect();
   if (!a) { setTab('accueil'); homeView(); }
-  else if (a === 'section') { setTab('accueil'); sectionView(b); }
+  else if (a === 'section') { setTab('accueil'); sectionView(b, c); }
   else if (a === 'recherche') { setTab('recherche'); searchView(params.get('q') || ''); }
   else if (a === 'lexique') { setTab('lexique'); lexiqueView(b); }
   else if (a === 'quiz') { setTab('quiz'); quizView(); }
   else if (a === 'sources') { setTab('sources'); sourcesView(b); }
   else { setTab(''); notFound(); }
   if (!first) { if (!(a === 'sources' && b) && !(a === 'lexique' && b)) window.scrollTo(0, 0); if (!(a === 'recherche')) $('#h1')?.focus({ preventScroll: true }); }
+  // Liens entre applis : pastille « Retour à … » (?de=), retour sur la section de liens (?lk=retour), sinon signe précis (#/section/signes/<id>, dépliant ouvert).
+  noteRetour();
+  if (a === 'section' && c) { const d = document.getElementById('sig-' + c); if (d) d.open = true; }
+  requestAnimationFrame(() => { if (!arrive() && a === 'section' && c) highlight(document.getElementById('sig-' + c)); });
 }
 let lastPath = '';
 window.addEventListener('hashchange', () => { const p = location.hash.split('?')[0]; if (p === lastPath && p === '#/recherche') return; lastPath = p; route(false); });
@@ -490,6 +495,7 @@ let deferred = null; const installBtn = $('#install');
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; installBtn.hidden = false; });
 installBtn.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; installBtn.hidden = true; });
 window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+// liens.js attend liens.json (await de haut niveau) : « load » peut déjà être passé.
+if ('serviceWorker' in navigator) { const reg = () => navigator.serviceWorker.register('sw.js').catch(() => {}); if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg); }
 
-buildTabs(); lastPath = location.hash.split('?')[0]; route(true);
+buildTabs(); initLiens({ app: 'fer' }); lastPath = location.hash.split('?')[0]; route(true);

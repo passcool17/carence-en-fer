@@ -240,3 +240,10 @@ summary span .tag { margin-left: var(--s2); }
 .schema-svg .b-lab { font: 600 11.5px var(--sans); fill: var(--ink); text-anchor: start; } .schema-svg .b-val { font: 700 12px var(--sans); fill: var(--ink); text-anchor: start; } .schema-svg .b-title { font: 700 12px var(--sans); fill: var(--brand); text-anchor: start; }
 .schema-svg .b-bar { fill: var(--brand); fill-opacity: .55; } .schema-svg .b-hl { fill: var(--accent-solid); }
 .goto { margin: var(--s4) 0; }
+
+/* Liens avec les autres applis (1.3.0) : couleurs du module commun liens.css, pastille de retour dans la barre */
+:root { --lk-bg: var(--surface); --lk-fg: var(--ink); --lk-muted: var(--muted); --lk-line: var(--line); --lk-card: var(--tint); --lk-accent: var(--brand); --lk-accent-ink: var(--brand); --lk-accent-bg: var(--brand); --lk-on-accent: var(--brand-ink); --lk-etabli: var(--good); --lk-plaus: var(--accent); --lk-peda: var(--brand); }
+.bar { flex-wrap: wrap; }
+html { scroll-padding-top: calc(var(--bar-h) + var(--s3) + var(--lk-slot-h, 0px)); }
+.foot .lk-pied { margin-top: var(--s4); }
+.sign-d .lk-sec { margin-top: var(--s4); }
